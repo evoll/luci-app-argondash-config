@@ -33,9 +33,9 @@
 
 # ArgonDash Theme Config Plugin
 
-You can set the blur and transparency of the login page of ArgonDash theme,
-
-and manage the background pictures and videos.
+Configure the ArgonDash theme's light and dark colors, login panel blur and
+transparency, online wallpaper sources, and local background images and videos.
+The configurator also supports optional Wallhaven tags and Unsplash collections.
 
 [![license][license-badge]][license]
 [![prs][prs-badge]][prs]
