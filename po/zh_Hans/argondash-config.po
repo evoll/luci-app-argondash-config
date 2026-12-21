@@ -237,9 +237,3 @@ msgstr "暂无上传的背景文件。"
 #: applications/luci-app-argondash-config/htdocs/luci-static/resources/view/argondash-config.js:215
 msgid "Uploaded backgrounds"
 msgstr "已上传背景"
-
-msgid "Unsplash API key"
-msgstr ""
-
-msgid "Required when Unsplash is selected. Obtain a free key at unsplash.com/developers."
-msgstr ""
