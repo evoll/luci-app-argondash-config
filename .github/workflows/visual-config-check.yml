@@ -39,6 +39,7 @@ jobs:
           node --check htdocs/luci-static/resources/view/argondash-config.js
           sh -n root/usr/libexec/rpcd/luci.argondash
           sh tests/test_background_name.sh
+          python3 tests/test_po_catalog.py
       - name: Install Playwright
         run: python -m pip install playwright
       - name: Install Chromium
