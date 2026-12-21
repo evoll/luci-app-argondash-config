@@ -1,5 +1,9 @@
 # Release Notes
 
+## v1.0.4 — 2026-12-21
+
+- Synchronize the configurator package version with luci-theme-argondash v1.0.4.
+
 ## v1.0.3 — 2026-12-21
 
 - Install the configurator rpcd service with executable permissions so rpcd exposes `luci.argondash` methods.
