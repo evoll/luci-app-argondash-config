@@ -181,10 +181,22 @@ jobs:
           CONFIG_ALL_KMODS=n
           CONFIG_ALL=n
           CONFIG_AUTOREMOVE=n
-          CONFIG_LUCI_LANG_ru=y
           CONFIG_PACKAGE_luci-app-argondash-config=m
-          CONFIG_PACKAGE_luci-i18n-argondash-config-ru=m
           EOF
+          for po_dir in package/luci-app-argondash-config/po/*; do
+            [ -d "$po_dir" ] || continue
+            locale=${po_dir##*/}
+            [ "$locale" = "templates" ] && continue
+            case "$locale" in
+              bn_BD) package_locale=bn ;;
+              nb_NO) package_locale=no ;;
+              pt_BR) package_locale=pt-br ;;
+              zh_Hans) package_locale=zh-cn ;;
+              zh_Hant) package_locale=zh-tw ;;
+              *) package_locale="$locale" ;;
+            esac
+            echo "CONFIG_PACKAGE_luci-i18n-argondash-config-${package_locale}=m" >> .config
+          done
           make defconfig
 
       - name: Compile
