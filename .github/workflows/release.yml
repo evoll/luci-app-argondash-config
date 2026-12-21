@@ -181,6 +181,7 @@ jobs:
           CONFIG_ALL=n
           CONFIG_AUTOREMOVE=n
           CONFIG_PACKAGE_luci-app-argondash-config=m
+          CONFIG_PACKAGE_luci-i18n-argondash-config-ru=m
           EOF
           make defconfig
 
@@ -191,7 +192,9 @@ jobs:
           make package/luci-app-argondash-config/clean   -j$(nproc) V=s
           make package/luci-app-argondash-config/compile -j$(nproc) V=s BUILD_LOG=1
           mkdir -p ../output
-          find bin/packages/ -name 'luci-app-argondash-config*.${{ matrix.pkg_ext }}' \
+          find bin/packages/ -type f \\
+            \( -name 'luci-app-argondash-config*.${{ matrix.pkg_ext }}' \\
+               -o -name 'luci-i18n-argondash-config-*.${{ matrix.pkg_ext }}' \) \\
             -exec cp {} ../output/ \;
           # Read from the checkout instead of the SDK package path, which can
           # resolve through a feed directory on OpenWrt 23.05.
@@ -204,7 +207,7 @@ jobs:
           # Переименовываем: вставляем метку версии OpenWrt в имя файла
           # С ревизией:    _1.0.1-r20260314_all.ipk → _1.0.1-24.10.x_r20260314.ipk
           # Без ревизии:   _1.0.1_all.ipk           → _1.0.1-23.05.x_r1.ipk
-          for f in ../output/luci-app-argondash-config*.${{ matrix.pkg_ext }}; do
+          for f in ../output/*.${{ matrix.pkg_ext }}; do
             [ -f "$f" ] || continue
             base=$(basename "$f")
             if echo "$base" | grep -q '\-r[0-9]'; then
@@ -229,7 +232,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: v${{ steps.version.outputs.package_version }}
-          files: output/luci-app-argondash-config*.${{ matrix.pkg_ext }}
+          files: output/*.${{ matrix.pkg_ext }}
 
       - name: Upload build log
         if: always()
