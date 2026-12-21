@@ -21,7 +21,8 @@ env:
 jobs:
   build:
     name: Build for OpenWrt ${{ matrix.openwrt_version }}
-    runs-on: ubuntu-latest
+    # OpenWrt 23.05 requires GNU `install`; ubuntu-latest now uses uutils.
+    runs-on: ubuntu-24.04
 
     strategy:
       fail-fast: false
@@ -179,8 +180,6 @@ jobs:
       - name: Configure build
         run: |
           cd sdk
-          # Keep the distribution's GNU coreutils ahead of any SDK-host tools.
-          export PATH="/usr/bin:/bin:$PATH"
           ./scripts/feeds install luci-base
           cat > .config << 'EOF'
           CONFIG_ALL_NONSHARED=n
@@ -195,8 +194,6 @@ jobs:
         id: compile
         run: |
           cd sdk
-          # OpenWrt 23.05's host prerequisite check needs GNU install.
-          export PATH="/usr/bin:/bin:$PATH"
           make package/luci-app-argondash-config/clean   -j$(nproc) V=s
           make package/luci-app-argondash-config/compile -j$(nproc) V=s BUILD_LOG=1
           mkdir -p ../output
