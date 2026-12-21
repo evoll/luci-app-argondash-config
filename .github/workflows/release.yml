@@ -181,6 +181,7 @@ jobs:
           CONFIG_ALL_KMODS=n
           CONFIG_ALL=n
           CONFIG_AUTOREMOVE=n
+          CONFIG_PACKAGE_luci-base=m
           CONFIG_PACKAGE_luci-app-argondash-config=m
           EOF
           for po_dir in package/luci-app-argondash-config/po/*; do
