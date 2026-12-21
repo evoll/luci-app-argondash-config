@@ -189,6 +189,13 @@ jobs:
             locale=${po_dir##*/}
             [ "$locale" = "templates" ] && continue
             echo "CONFIG_LUCI_LANG_${locale}=m" >> .config
+            case "$locale" in
+              pt_BR) package_locale="pt-br" ;;
+              zh_Hans) package_locale="zh-cn" ;;
+              zh_Hant) package_locale="zh-tw" ;;
+              *) package_locale="$locale" ;;
+            esac
+            echo "CONFIG_PACKAGE_luci-i18n-argondash-config-${package_locale}=m" >> .config
           done
           make defconfig
 
