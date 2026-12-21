@@ -2,6 +2,10 @@ name: Release
 
 on:
   push:
+    branches:
+      - main
+    paths:
+      - Makefile
     tags:
       - 'v*'
 
@@ -60,6 +64,17 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Read package version
+        id: version
+        run: |
+          package_version=$(sed -n 's/^PKG_VERSION:=//p' Makefile | head -n 1)
+          if [ -z "$package_version" ]; then
+            echo "ERROR: PKG_VERSION is missing from Makefile"
+            exit 1
+          fi
+          echo "package_version=${package_version}" >> "$GITHUB_OUTPUT"
+          echo "tag_name=v${package_version}" >> "$GITHUB_OUTPUT"
 
       - name: Install build dependencies
         run: |
@@ -178,9 +193,14 @@ jobs:
           mkdir -p ../output
           find bin/packages/ -name 'luci-app-argondash-config*.${{ matrix.pkg_ext }}' \
             -exec cp {} ../output/ \;
-          # Читаем PKG_RELEASE из Makefile пакета
-          PKG_REL=$(grep -oP 'PKG_RELEASE:=\K.*' \
-            package/luci-app-argondash-config/Makefile 2>/dev/null || echo "1")
+          # Read from the checkout instead of the SDK package path, which can
+          # resolve through a feed directory on OpenWrt 23.05.
+          PKG_REL=$(sed -n 's/^PKG_RELEASE:=[[:space:]]*//p' \
+            /tmp/argondash-source/Makefile | head -n 1 | tr -d '[:space:]')
+          if [ -z "${PKG_REL}" ]; then
+            echo "ERROR: PKG_RELEASE is missing from configurator Makefile"
+            exit 1
+          fi
           # Переименовываем: вставляем метку версии OpenWrt в имя файла
           # С ревизией:    _1.0.1-r20260314_all.ipk → _1.0.1-24.10.x_r20260314.ipk
           # Без ревизии:   _1.0.1_all.ipk           → _1.0.1-23.05.x_r1.ipk
@@ -208,7 +228,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: ${{ github.ref_name }}
+          tag_name: v${{ steps.version.outputs.package_version }}
           files: output/luci-app-argondash-config*.${{ matrix.pkg_ext }}
 
       - name: Upload build log

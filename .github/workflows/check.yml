@@ -190,6 +190,9 @@ jobs:
           EOF
           make defconfig
 
+      - name: Validate rpcd script permissions and syntax
+        run: sh tests/test_rpcd_scripts.sh
+
       - name: Compile
         id: compile
         run: |

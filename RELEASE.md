@@ -1,5 +1,19 @@
 # Release Notes
 
+## v1.0.3 — 2026-12-21
+
+- Install the configurator rpcd service with executable permissions so rpcd exposes `luci.argondash` methods.
+- Read `PKG_RELEASE` from the checked-out source and fail the release job when it is missing, preventing silent `r1` asset names.
+- Build and publish the versioned release when the main-branch package version changes.
+- Add a regression check for rpcd script permissions and shell syntax.
+
+## v1.0.2 — 2026-12-21
+
+- Validate background upload names in both the UI and rpcd, and remove staged files when uploads fail.
+- Filter background files to supported image and video extensions.
+- Synchronize and validate the Simplified Chinese translation catalog.
+- Add light/dark desktop/mobile Playwright checks and OpenWrt package builds for four release targets.
+
 ## v1.0.1 — 2026-04-27
 
 Initial public release of `luci-app-argondash-config`.
