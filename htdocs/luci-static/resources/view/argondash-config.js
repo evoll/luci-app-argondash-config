@@ -52,7 +52,9 @@ return view.extend({
 		var m, s, o;
 
 		var availKB  = (data[1] && data[1].avail) ? data[1].avail : 0;
-		var fileList = Array.isArray(data[2]) ? data[2] : [];
+		var fileList = Array.isArray(data[2]) ? data[2].filter(function(file) {
+			return /\.(?:jpe?g|png|gif|webp|mp4|webm)$/i.test(file.name || '');
+		}) : [];
 
 		m = new form.Map('argondash', _('ArgonDash Theme Configuration'),
 			_('Configure the ArgonDash theme appearance. Changes take effect on the next page load.'));
@@ -169,18 +171,16 @@ return view.extend({
 		o.rmempty = false;
 		o.validate = validateHex;
 
-		/* transparency / blur control the CSS variables --blur-opacity and --blur-radius.
-		   These variables are declared in :root by header.ut (logged-in pages).
-		   The login page (sysauth.ut) uses separate hardcoded CSS for its panel blur. */
+		/* The login template selects the light or dark values based on the saved mode. */
 		o = s.option(form.ListValue, 'transparency', _('Login panel transparency'),
-			_('Sets CSS variable --blur-opacity on logged-in pages. 0 = fully transparent · 1 = fully opaque (default: 0.5)'));
+			_('0 = fully transparent · 1 = fully opaque (default: 0.5)'));
 		for (var i of trans_set)
 			o.value(i);
 		o.default = '0.5';
 		o.rmempty = false;
 
 		o = s.option(form.Value, 'blur', _('Login panel blur radius'),
-			_('Sets CSS variable --blur-radius on logged-in pages, in pixels. 0 = no blur · 10 = default.'));
+			_('Frosted glass blur in pixels. 0 = no blur · 10 = default.'));
 		o.datatype = 'ufloat';
 		o.default = '10';
 		o.rmempty = false;
@@ -197,14 +197,14 @@ return view.extend({
 		o.validate = validateHex;
 
 		o = s.option(form.ListValue, 'transparency_dark', _('Dark mode panel transparency'),
-			_('Sets CSS variable --blur-opacity-dark. 0 = fully transparent · 1 = fully opaque (default: 0.5)'));
+			_('0 = fully transparent · 1 = fully opaque (default: 0.5)'));
 		for (var i of trans_set)
 			o.value(i);
 		o.default = '0.5';
 		o.rmempty = false;
 
 		o = s.option(form.Value, 'blur_dark', _('Dark mode blur radius'),
-			_('Sets CSS variable --blur-radius-dark, in pixels. 0 = no blur · 10 = default.'));
+			_('Frosted glass blur in pixels. 0 = no blur · 10 = default.'));
 		o.datatype = 'ufloat';
 		o.default = '10';
 		o.rmempty = false;
@@ -265,13 +265,22 @@ return view.extend({
 		o.onclick = function(ev, section_id) {
 			var file = '/tmp/argondash_background.tmp';
 			return ui.uploadFile(file, ev.target).then(function(res) {
+				if (!/\.(?:jpe?g|png|gif|webp|mp4|webm)$/i.test(res.name || '')) {
+					return L.resolveDefault(fs.remove(file), {}).then(function() {
+						throw new Error(_('Unsupported file type. Use jpg, png, gif, webp, mp4 or webm.'));
+					});
+				}
 				return L.resolveDefault(callCommitUpload(res.name), {}).then(function(ret) {
 					if (ret.result === 0)
 						return location.reload();
 					ui.addNotification(null, E('p', _('Failed to upload file: %s.').format(res.name)));
 					return L.resolveDefault(fs.remove(file), {});
 				});
-			}).catch(function(e) { ui.addNotification(null, E('p', e.message)); });
+			}).catch(function(e) {
+				return L.resolveDefault(fs.remove(file), {}).then(function() {
+					ui.addNotification(null, E('p', e.message));
+				});
+			});
 		};
 
 		/* ── File list table ──

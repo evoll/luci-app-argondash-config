@@ -12,7 +12,7 @@ env:
 jobs:
   build:
     name: Build for OpenWrt ${{ matrix.openwrt_version }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     permissions:
       contents: write

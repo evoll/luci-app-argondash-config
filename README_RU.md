@@ -54,7 +54,7 @@
 
 | Ветка  | Версия  | Описание                                    | Совместимые прошивки                          |
 | ------ | ------- | ------------------------------------------- | --------------------------------------------- |
-| master | v1.x.x  | Поддержка актуальных версий LuCI            | [Official OpenWrt][official] · [ImmortalWrt][immortalwrt] |
+| main   | v1.x.x  | Поддержка актуальных версий LuCI            | [Official OpenWrt][official] · [ImmortalWrt][immortalwrt] |
 
 ## Быстрый старт
 
@@ -106,7 +106,9 @@ apk add --allow-untrusted luci-app-argondash-config_*.apk
 |---|---|
 | Режим темы | Следовать системе / всегда светлая / всегда тёмная |
 | Источник обоев | Встроенные · Bing · Unsplash · Wallhaven |
-| API-ключ Unsplash | Ключ для доступа к Unsplash API |
+| API-ключ | Обязателен для Unsplash; для Wallhaven необязателен и включает NSFW-контент или повышенный лимит запросов |
+| Параметры Wallhaven | Необязательный ID тега и выбор точного разрешения 1920×1080 |
+| Коллекция Unsplash | Необязательный ID коллекции для ограничения источника обоев |
 | Основной цвет (светлая) | Акцентный цвет кнопок и активных элементов |
 | Прозрачность панели входа | 0 (прозрачно) — 1 (непрозрачно) |
 | Радиус размытия | Эффект матового стекла в пикселях |
@@ -127,3 +129,7 @@ Made with [contrib.rocks](https://contrib.rocks).
 
 - [luci-theme-argondash](https://github.com/evoll/luci-theme-argondash) — тема ArgonDash
 - [openwrt-package](https://github.com/evoll/openwrt-package) — прочие OpenWrt пакеты
+
+## Визуальная проверка
+
+При изменении JavaScript конфигуратора или RPC-помощника GitHub Actions проверяет исходники и снимает демонстрационный макет настроек ArgonDash в светлом и тёмном режимах на desktop и mobile. Это тестовый макет, а не работающий LuCI. Архив `argondash-configurator-visual-screenshots` доступен в запуске workflow.

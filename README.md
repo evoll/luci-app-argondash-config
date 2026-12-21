@@ -33,9 +33,9 @@
 
 # ArgonDash Theme Config Plugin
 
-You can set the blur and transparency of the login page of ArgonDash theme,
-
-and manage the background pictures and videos.
+Configure the ArgonDash theme's light and dark colors, login panel blur and
+transparency, online wallpaper sources, and local background images and videos.
+The configurator also supports optional Wallhaven tags and Unsplash collections.
 
 [![license][license-badge]][license]
 [![prs][prs-badge]][prs]
@@ -57,7 +57,7 @@ The table below will provide a detailed introduction:
 
 | Branch | Version | Description                        | Matching source                                           |
 | ------ | ------- | ---------------------------------- | --------------------------------------------------------- |
-| master | v1.x.x  | Support the latest version of LuCI | [Official OpenWrt][official] • [ImmortalWrt][immortalwrt] |
+| main   | v1.x.x  | Support the latest version of LuCI | [Official OpenWrt][official] • [ImmortalWrt][immortalwrt] |
 
 ## Getting started
 
@@ -115,3 +115,7 @@ Made with [contrib.rocks](https://contrib.rocks).
 
 - [luci-theme-argondash](https://github.com/evoll/luci-theme-argondash): ArgonDash theme
 - [openwrt-package](https://github.com/evoll/openwrt-package): My OpenWrt package
+
+## Visual regression checks
+
+Changes to the configurator JavaScript or RPC helper run source checks and capture the paired ArgonDash representative configurator preview in light/dark desktop/mobile variants. The preview fixture is not a live LuCI render. Download the `argondash-configurator-visual-screenshots` artifact from the workflow run.

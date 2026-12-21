@@ -1,0 +1,56 @@
+name: ArgonDash configurator visual checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "htdocs/luci-static/resources/view/argondash-config.js"
+      - "root/usr/libexec/rpcd/luci.argondash"
+      - "tests/**"
+      - "po/**"
+      - ".github/workflows/visual-config-check.yml"
+  pull_request:
+    paths:
+      - "htdocs/luci-static/resources/view/argondash-config.js"
+      - "root/usr/libexec/rpcd/luci.argondash"
+      - "tests/**"
+      - "po/**"
+      - ".github/workflows/visual-config-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  configurator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: evoll/luci-theme-argondash
+          path: paired-theme
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check configurator source
+        run: |
+          node --check htdocs/luci-static/resources/view/argondash-config.js
+          sh -n root/usr/libexec/rpcd/luci.argondash
+          sh tests/test_background_name.sh
+          python3 tests/test_po_catalog.py
+      - name: Install Playwright
+        run: python -m pip install playwright
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Capture representative paired preview fixture
+        run: python paired-theme/tests/visual/capture.py --out visual-artifacts
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: argondash-configurator-visual-screenshots
+          path: visual-artifacts/*.png
+          if-no-files-found: ignore
+          retention-days: 14
