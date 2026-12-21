@@ -204,7 +204,7 @@ jobs:
         run: |
           cd sdk
           make package/luci-app-argondash-config/clean   -j$(nproc) V=s
-          make package/compile -j$(nproc) V=s BUILD_LOG=1
+          make package/luci-app-argondash-config/compile -j$(nproc) V=s BUILD_LOG=1
           mkdir -p ../output
           find bin/packages/ -type f \
             \( -name 'luci-app-argondash-config*.${{ matrix.pkg_ext }}' \
