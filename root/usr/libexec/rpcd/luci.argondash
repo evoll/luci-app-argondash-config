@@ -6,6 +6,24 @@
 readonly bg_path="/www/luci-static/argondash/background"
 readonly tmp_path="/tmp/argondash_background.tmp"
 
+valid_background_name() {
+	local name="$1"
+	local extension
+
+	[ -n "$name" ] || return 1
+	case "$name" in
+		.|..|*..*|*/*) return 1 ;;
+		*.*) ;;
+		*) return 1 ;;
+	esac
+
+	extension="$(printf '%s' "${name##*.}" | tr '[:upper:]' '[:lower:]')"
+	case "$extension" in
+		jpg|jpeg|png|gif|webp|mp4|webm) return 0 ;;
+		*) return 1 ;;
+	esac
+}
+
 case "$1" in
 "list")
 	json_init
@@ -39,14 +57,7 @@ case "$1" in
 		json_get_var filename "filename"
 		json_cleanup
 
-		# FIX: Use grep -F (fixed string) instead of grep -q ".."
-		# The dot in regex matches ANY character, so "aa" would bypass the check.
-		# Also validate that filename has no slashes (no subdir traversal).
-		if printf '%s' "$filename" | grep -qF '..'; then
-			echo '{ "result": 255 }'
-			exit 255
-		fi
-		if printf '%s' "$filename" | grep -q '/'; then
+		if ! valid_background_name "$filename"; then
 			echo '{ "result": 255 }'
 			exit 255
 		fi
@@ -60,12 +71,7 @@ case "$1" in
 		json_get_var newname "newname"
 		json_cleanup
 
-		# FIX: same path traversal fix as above
-		if printf '%s' "$newname" | grep -qF '..'; then
-			echo '{ "result": 255 }'
-			exit 255
-		fi
-		if printf '%s' "$newname" | grep -q '/'; then
+		if ! valid_background_name "$newname"; then
 			echo '{ "result": 255 }'
 			exit 255
 		fi
