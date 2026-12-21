@@ -101,6 +101,9 @@ opkg install luci-app-argondash-config_*.ipk
 
 # apk (25.12 / snapshot)
 apk add --allow-untrusted luci-app-argondash-config_*.apk
+
+The Russian configurator strings are available in the separate `luci-i18n-argondash-config-ru` package. Install the matching `.ipk` or `.apk` from the same v1.0.4 release. English is the built-in source language and does not need a separate translation package.
+
 ```
 
 ## Contributors
