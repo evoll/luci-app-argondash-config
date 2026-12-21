@@ -167,7 +167,9 @@ jobs:
         run: |
           cd sdk
           git clone https://github.com/${{ github.repository }}.git /tmp/argondash-source
-          git -C /tmp/argondash-source checkout ${{ github.sha }}
+          source_sha="${{ github.event.pull_request.head.sha || github.sha }}"
+          git -C /tmp/argondash-source fetch --no-tags origin "$source_sha"
+          git -C /tmp/argondash-source checkout --detach "$source_sha"
           rm -rf package/luci-app-argondash-config
           cp -r /tmp/argondash-source package/luci-app-argondash-config
           rm -rf package/luci-app-argondash-config/.git \
