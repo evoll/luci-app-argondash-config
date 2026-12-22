@@ -1,138 +1,65 @@
-<!-- markdownlint-configure-file {
-  "MD013": {
-    "code_blocks": false,
-    "tables": false,
-    "line_length":200
-  },
-  "MD033": false,
-  "MD041": false
-} -->
+# Конфигуратор темы ArgonDash
 
-[license]: /LICENSE
-[license-badge]: https://img.shields.io/github/license/evoll/luci-app-argondash-config?style=flat-square&a=1
-[prs]: https://github.com/evoll/luci-app-argondash-config/pulls
-[prs-badge]: https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square
-[issues]: https://github.com/evoll/luci-app-argondash-config/issues/new
-[issues-badge]: https://img.shields.io/badge/Issues-welcome-brightgreen.svg?style=flat-square
-[release]: https://github.com/evoll/luci-app-argondash-config/releases
-[release-badge]: https://img.shields.io/github/v/release/evoll/luci-app-argondash-config?include_prereleases&style=flat-square
-[download]: https://github.com/evoll/luci-app-argondash-config/releases
-[download-badge]: https://img.shields.io/github/downloads/evoll/luci-app-argondash-config/total?style=flat-square
-[contact]: https://t.me/evoll
-[contact-badge]: https://img.shields.io/badge/Contact-telegram-blue?style=flat-square
-[en-us-link]: /README.md
-[ru-ru-link]: /README_RU.md
-[en-us-release-log]: /RELEASE.md
-[ru-ru-release-log]: /RELEASE_RU.md
-[config-link]: https://github.com/evoll/luci-app-argondash-config/releases
-[lede]: https://github.com/coolsnowwolf/lede
-[official]: https://github.com/openwrt/openwrt
-[immortalwrt]: https://github.com/immortalwrt/immortalwrt
+Настраивайте светлую и тёмную палитры темы, размытие и прозрачность панели входа, сетевые источники обоев, локальные изображения и видео. Поддерживаются необязательные теги Wallhaven и коллекции Unsplash.
 
-<div align="center">
-<img src="https://raw.githubusercontent.com/evoll/staff/master/argon_title4.svg">
+**Релиз:** [v1.0.5](https://github.com/evoll/luci-app-argondash-config/releases/tag/v1.0.5)  
+**Связанная тема:** [luci-theme-argondash v1.0.5](https://github.com/evoll/luci-theme-argondash/releases/tag/v1.0.5)
 
-# Плагин настройки темы ArgonDash
+## Совместимость
 
-Плагин позволяет настраивать прозрачность и размытие панели входа,
-управлять фоновыми изображениями и видео, а также цветовой схемой темы.
+| OpenWrt | Формат пакета |
+|---|---|
+| 23.05.x | `.ipk` (opkg) |
+| 24.10.x | `.ipk` (opkg) |
+| 25.12.x | `.apk` (apk) |
 
-[![license][license-badge]][license]
-[![prs][prs-badge]][prs]
-[![issues][issues-badge]][issues]
-[![release][release-badge]][release]
-[![download][download-badge]][download]
-[![contact][contact-badge]][contact]
-
-[English][en-us-link] |
-**Русский**
-
-<img src="https://raw.githubusercontent.com/evoll/staff/master/argon2.gif">
-</div>
-
-## Описание ветки
-
-| Ветка  | Версия  | Описание                                    | Совместимые прошивки                          |
-| ------ | ------- | ------------------------------------------- | --------------------------------------------- |
-| main   | v1.x.x  | Поддержка актуальных версий LuCI            | [Official OpenWrt][official] · [ImmortalWrt][immortalwrt] |
-
-## Быстрый старт
-
-### Вариант 1 — Feeds OpenWrt (рекомендуется)
-
-Добавьте ленту один раз в `feeds.conf` или `feeds.conf.default`:
-
-```
-src-git argondash-config https://github.com/evoll/luci-app-argondash-config.git
-```
-
-Затем установите и соберите:
-
-```bash
-./scripts/feeds update argondash-config
-./scripts/feeds install luci-app-argondash-config
-make defconfig
-make package/feeds/argondash-config/luci-app-argondash-config/compile V=s
-```
-
-При последующих вызовах `./scripts/feeds update` пакет обновляется автоматически.
-
-### Вариант 2 — Ручной клон в package/
-
-```bash
-cd openwrt/package
-git clone https://github.com/evoll/luci-app-argondash-config.git
-cd ..
-make menuconfig  # LUCI → Applications → luci-app-argondash-config
-make -j$(nproc) V=s
-```
-
-### Вариант 3 — Готовый бинарный пакет
-
-Скачайте `.ipk` (OpenWrt 23.05/24.10) или `.apk` (OpenWrt 25.12+/snapshot)
-со страницы [Releases][release] и установите:
-
-```bash
-# opkg (23.05 / 24.10)
-opkg install luci-app-argondash-config_*.ipk
-
-# apk (25.12 / snapshot)
-apk add --allow-untrusted luci-app-argondash-config_*.apk
-
-Русский перевод конфигуратора поставляется отдельным пакетом `luci-i18n-argondash-config-ru`. Установите соответствующий `.ipk` или `.apk` из того же релиза v1.0.4. Английский — исходный язык интерфейса, отдельный пакет перевода для него не требуется.
-
-```
+Snapshot не является целью релизных сборок.
 
 ## Возможности
 
-| Параметр | Описание |
-|---|---|
-| Режим темы | Следовать системе / всегда светлая / всегда тёмная |
-| Источник обоев | Встроенные · Bing · Unsplash · Wallhaven |
-| API-ключ | Обязателен для Unsplash; для Wallhaven необязателен и включает NSFW-контент или повышенный лимит запросов |
-| Параметры Wallhaven | Необязательный ID тега и выбор точного разрешения 1920×1080 |
-| Коллекция Unsplash | Необязательный ID коллекции для ограничения источника обоев |
-| Основной цвет (светлая) | Акцентный цвет кнопок и активных элементов |
-| Прозрачность панели входа | 0 (прозрачно) — 1 (непрозрачно) |
-| Радиус размытия | Эффект матового стекла в пикселях |
-| Тёмная тема | Аналогичные параметры для тёмного режима |
-| Боковая панель | Цвета градиента навигационной панели (AD2) |
-| Заголовок страницы | Цвета баннерной полосы за карточками статистики |
-| Фоновые файлы | Загрузка/удаление jpg, png, gif, webp, mp4, webm |
+- Режим темы: системный, всегда светлый или всегда тёмный.
+- Источники фона: локальные файлы, Bing, Unsplash и Wallhaven.
+- Необязательные ID коллекций Unsplash и тегов Wallhaven; API-ключ Wallhaven.
+- Отдельные акцентные цвета, прозрачность и размытие для светлой и тёмной тем.
+- Настройка градиентов боковой панели и заголовка страницы.
+- Загрузка и удаление jpg, png, gif, webp, mp4 и webm с отображением свободного места.
+- Русский интерфейс доступен отдельным пакетом; английский встроен.
 
-## Авторы
+## Установка
 
-<a href="https://github.com/evoll/luci-app-argondash-config/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=evoll/luci-app-argondash-config" />
-</a>
+Скачайте пакет конфигуратора и при необходимости подходящий пакет русского перевода из [релиза v1.0.5](https://github.com/evoll/luci-app-argondash-config/releases/tag/v1.0.5). Выберите файлы для версии OpenWrt и архитектуры устройства.
 
-Made with [contrib.rocks](https://contrib.rocks).
+```sh
+# OpenWrt 23.05 / 24.10
+opkg install ./luci-app-argondash-config_*.ipk
+opkg install ./luci-i18n-argondash-config-ru_*.ipk
 
-## Связанные проекты
+# OpenWrt 25.12
+apk add --allow-untrusted ./luci-app-argondash-config-*.apk
+apk add --allow-untrusted ./luci-i18n-argondash-config-ru-*.apk
+```
 
-- [luci-theme-argondash](https://github.com/evoll/luci-theme-argondash) — тема ArgonDash
-- [openwrt-package](https://github.com/evoll/openwrt-package) — прочие OpenWrt пакеты
+Также можно подключить репозиторий как feed:
 
-## Визуальная проверка
+```text
+src-git argondash-config https://github.com/evoll/luci-app-argondash-config.git
+```
 
-При изменении JavaScript конфигуратора или RPC-помощника GitHub Actions проверяет исходники и снимает демонстрационный макет настроек ArgonDash в светлом и тёмном режимах на desktop и mobile. Это тестовый макет, а не работающий LuCI. Архив `argondash-configurator-visual-screenshots` доступен в запуске workflow.
+```sh
+./scripts/feeds update argondash-config
+./scripts/feeds install luci-app-argondash-config
+make package/feeds/argondash-config/luci-app-argondash-config/compile V=s
+```
+
+## Сборка
+
+Клонируйте репозиторий в дерево пакетов или SDK OpenWrt, выберите **LuCI → Applications → luci-app-argondash-config** и соберите пакет. Релизная матрица включает 23.05, 24.10 и 25.12.
+
+## Визуальные проверки
+
+Workflow запускает проверки исходников и создаёт снимки связанного интерфейса конфигуратора в светлом и тёмном оформлении для desktop/mobile. Это тестовый макет, а не снимок работающего LuCI. Архив снимков доступен в артефактах workflow под именем `argondash-configurator-visual-screenshots`.
+
+## Связанные материалы
+
+- [Тема ArgonDash](https://github.com/evoll/luci-theme-argondash)
+- [История изменений](RELEASE.md)
