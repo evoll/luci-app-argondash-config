@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PO_FILE = ROOT / "po/zh_Hans/argondash-config.po"
+PO_FILE = ROOT / "po/ru/argondash-config.po"
 JS_FILE = ROOT / "htdocs/luci-static/resources/view/argondash-config.js"
 
 
@@ -53,7 +53,7 @@ def main():
 
     empty = [entry["msgid"] for entry in entries if entry["msgid"] and not entry["msgstr"]]
     if empty:
-        raise SystemExit("empty Chinese translation(s): " + ", ".join(empty))
+        raise SystemExit("empty Russian translation(s): " + ", ".join(empty))
 
     source = JS_FILE.read_text(encoding="utf-8")
     literal_labels = {
@@ -62,9 +62,9 @@ def main():
     }
     missing = sorted(literal_labels.difference(msgids))
     if missing:
-        raise SystemExit("missing zh_Hans msgid(s): " + ", ".join(missing))
+        raise SystemExit("missing Russian msgid(s): " + ", ".join(missing))
 
-    print(f"zh_Hans catalog: {len(msgids)} entries valid; {len(literal_labels)} JS labels covered")
+    print(f"Russian catalog: {len(msgids)} entries valid; {len(literal_labels)} JS labels covered")
 
 
 if __name__ == "__main__":
