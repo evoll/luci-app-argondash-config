@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-argondash-config
 PKG_VERSION:=1.0.4
-PKG_RELEASE:=2026122205
+PKG_RELEASE:=2026122206
 
 # Keep generated luci-i18n package versions aligned with the main package.
 PKG_PO_VERSION:=$(PKG_VERSION)-r$(PKG_RELEASE)
