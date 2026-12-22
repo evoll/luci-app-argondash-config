@@ -183,3 +183,11 @@ msgstr "Фоновые файлы ещё не загружены."
 
 msgid "Uploaded backgrounds"
 msgstr "Загруженные фоны"
+msgid "0 = fully transparent · 1 = fully opaque (default: 0.5)"
+msgstr "0 = полностью прозрачно · 1 = полностью непрозрачно (по умолчанию: 0,5)"
+
+msgid "Frosted glass blur in pixels. 0 = no blur · 10 = default."
+msgstr "Радиус размытия матового стекла в пикселях. 0 = без размытия · 10 = по умолчанию."
+
+msgid "Unsupported file type. Use jpg, png, gif, webp, mp4 or webm."
+msgstr "Неподдерживаемый тип файла. Используйте jpg, png, gif, webp, mp4 или webm."
