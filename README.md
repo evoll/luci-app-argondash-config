@@ -1,124 +1,65 @@
-<!-- markdownlint-configure-file {
-  "MD013": {
-    "code_blocks": false,
-    "tables": false,
-    "line_length":200
-  },
-  "MD033": false,
-  "MD041": false
-} -->
+# ArgonDash Theme Configurator
 
-[license]: /LICENSE
-[license-badge]: https://img.shields.io/github/license/evoll/luci-app-argondash-config?style=flat-square&a=1
-[prs]: https://github.com/evoll/luci-app-argondash-config/pulls
-[prs-badge]: https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square
-[issues]: https://github.com/evoll/luci-app-argondash-config/issues/new
-[issues-badge]: https://img.shields.io/badge/Issues-welcome-brightgreen.svg?style=flat-square
-[release]: https://github.com/evoll/luci-app-argondash-config/releases
-[release-badge]: https://img.shields.io/github/v/release/evoll/luci-app-argondash-config?include_prereleases&style=flat-square
-[download]: https://github.com/evoll/luci-app-argondash-config/releases
-[download-badge]: https://img.shields.io/github/downloads/evoll/luci-app-argondash-config/total?style=flat-square
-[contact]: https://t.me/evoll
-[contact-badge]: https://img.shields.io/badge/Contact-telegram-blue?style=flat-square
-[en-us-link]: /README.md
-[ru-ru-link]: /README_RU.md
-[en-us-release-log]: /RELEASE.md
-[ru-ru-release-log]: /RELEASE_RU.md
-[config-link]: https://github.com/evoll/luci-app-argondash-config/releases
-[official]: https://github.com/openwrt/openwrt
-[immortalwrt]: https://github.com/immortalwrt/immortalwrt
+Configure the ArgonDash theme's light and dark colors, login-panel blur and transparency, online wallpaper sources, and local background images and videos. Optional Wallhaven tags and Unsplash collections are supported.
 
-<div align="center">
-<img src="https://raw.githubusercontent.com/evoll/staff/master/argon_title4.svg">
+**Release:** [v1.0.5](https://github.com/evoll/luci-app-argondash-config/releases/tag/v1.0.5)  
+**Related theme:** [luci-theme-argondash](https://github.com/evoll/luci-theme-argondash/releases/tag/v1.0.5)
 
-# ArgonDash Theme Config Plugin
+## Compatibility
 
-Configure the ArgonDash theme's light and dark colors, login panel blur and
-transparency, online wallpaper sources, and local background images and videos.
-The configurator also supports optional Wallhaven tags and Unsplash collections.
+| OpenWrt | Package format |
+|---|---|
+| 23.05.x | `.ipk` (opkg) |
+| 24.10.x | `.ipk` (opkg) |
+| 25.12.x | `.apk` (apk) |
 
-[![license][license-badge]][license]
-[![prs][prs-badge]][prs]
-[![issues][issues-badge]][issues]
-[![release][release-badge]][release]
-[![download][download-badge]][download]
-[![contact][contact-badge]][contact]
+Snapshot is not a release target.
 
-**English** |
-[Русский][ru-ru-link]
+## Features
 
-<img src="https://raw.githubusercontent.com/evoll/staff/master/argon2.gif">
-</div>
+- Follow system, always light, or always dark mode.
+- Background sources: local files, Bing, Unsplash, and Wallhaven.
+- Optional Unsplash collection ID; optional Wallhaven tag and API key.
+- Separate light/dark accent color, login panel opacity and blur.
+- Sidebar and page-header gradient controls.
+- Upload and remove jpg, png, gif, webp, mp4, and webm files; shows available storage.
+- Russian interface package; English is built in.
 
-## Branch Introduction
+## Install
 
-There are currently one main branches that are adapted to different versions of the **OpenWrt** source code.  
-The table below will provide a detailed introduction:
+Download the configurator package and matching Russian translation package, when needed, from the [v1.0.5 release](https://github.com/evoll/luci-app-argondash-config/releases/tag/v1.0.5). Use the files matching the device's OpenWrt version and architecture.
 
-| Branch | Version | Description                        | Matching source                                           |
-| ------ | ------- | ---------------------------------- | --------------------------------------------------------- |
-| main   | v1.x.x  | Support the latest version of LuCI | [Official OpenWrt][official] • [ImmortalWrt][immortalwrt] |
+```sh
+# OpenWrt 23.05 / 24.10
+opkg install ./luci-app-argondash-config_*.ipk
+opkg install ./luci-i18n-argondash-config-ru_*.ipk
 
-## Getting started
-
-### Option 1 — OpenWrt feeds (recommended)
-
-Add the feed once to your `feeds.conf` or `feeds.conf.default`:
-
+# OpenWrt 25.12
+apk add --allow-untrusted ./luci-app-argondash-config-*.apk
+apk add --allow-untrusted ./luci-i18n-argondash-config-ru-*.apk
 ```
+
+Alternatively, add the repository as an OpenWrt feed:
+
+```text
 src-git argondash-config https://github.com/evoll/luci-app-argondash-config.git
 ```
 
-Then install and build:
-
-```bash
+```sh
 ./scripts/feeds update argondash-config
 ./scripts/feeds install luci-app-argondash-config
-make defconfig
 make package/feeds/argondash-config/luci-app-argondash-config/compile V=s
 ```
 
-All future `./scripts/feeds update` calls will pull the latest version automatically.
+## Build
 
-### Option 2 — Manual clone into package/
-
-```bash
-cd openwrt/package
-git clone https://github.com/evoll/luci-app-argondash-config.git
-cd ..
-make menuconfig   # LUCI → Applications → luci-app-argondash-config
-make -j$(nproc) V=s
-```
-
-### Option 3 — Pre-built binary
-
-Download the `.ipk` (OpenWrt 23.05 / 24.10) or `.apk` (OpenWrt 25.12+) from
-the [Releases][release] page and install:
-
-```bash
-# opkg (23.05 / 24.10)
-opkg install luci-app-argondash-config_*.ipk
-
-# apk (25.12 / snapshot)
-apk add --allow-untrusted luci-app-argondash-config_*.apk
-
-The Russian configurator strings are available in the separate `luci-i18n-argondash-config-ru` package. Install the matching `.ipk` or `.apk` from the same v1.0.4 release. English is the built-in source language and does not need a separate translation package.
-
-```
-
-## Contributors
-
-<a href="https://github.com/evoll/luci-app-argondash-config/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=evoll/luci-app-argondash-config" />
-</a>
-
-Made with [contrib.rocks](https://contrib.rocks).
-
-## Related Projects
-
-- [luci-theme-argondash](https://github.com/evoll/luci-theme-argondash): ArgonDash theme
-- [openwrt-package](https://github.com/evoll/openwrt-package): My OpenWrt package
+Clone this repository into an OpenWrt package tree or SDK, select **LuCI → Applications → luci-app-argondash-config**, then build the package. The release workflow builds 23.05, 24.10, and 25.12 packages.
 
 ## Visual regression checks
 
-Changes to the configurator JavaScript or RPC helper run source checks and capture the paired ArgonDash representative configurator preview in light/dark desktop/mobile variants. The preview fixture is not a live LuCI render. Download the `argondash-configurator-visual-screenshots` artifact from the workflow run.
+The workflow runs source checks and captures the paired ArgonDash configurator preview in light/dark desktop/mobile variants. The preview fixture is not a live LuCI render. Download the `argondash-configurator-visual-screenshots` artifact from the workflow run.
+
+## Related projects
+
+- [ArgonDash theme](https://github.com/evoll/luci-theme-argondash)
+- [Release notes](RELEASE.md)
