@@ -62,4 +62,4 @@ Workflow запускает проверки исходников и созда�
 ## Связанные материалы
 
 - [Тема ArgonDash](https://github.com/evoll/luci-theme-argondash)
-- [История изменений](RELEASE.md)
+- [История изменений](RELEASE_RU.md)
