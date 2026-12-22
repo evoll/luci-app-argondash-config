@@ -59,16 +59,6 @@ jobs:
             feeds_packages: "https://github.com/openwrt/packages.git;openwrt-25.12"
             feeds_luci:     "https://github.com/openwrt/luci.git;openwrt-25.12"
 
-          # ── snapshot ── нестабильная, apk, без кэша ───
-          - openwrt_version: "snapshot"
-            branch_prefix: ""
-            is_snapshot: "true"
-            pkg_ext: "apk"
-            version_label: "Snap"
-            feeds_base:     "https://github.com/openwrt/openwrt.git;main"
-            feeds_packages: "https://github.com/openwrt/packages.git;master"
-            feeds_luci:     "https://github.com/openwrt/luci.git;master"
-
     steps:
       # BUG FIX: removed 'ref: main' override.
       # With ref: main, pull_request builds always checked out the main branch
